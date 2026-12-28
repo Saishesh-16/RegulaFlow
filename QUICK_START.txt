@@ -1,0 +1,217 @@
+═══════════════════════════════════════════════════════════════
+   REGULAFLOW - EMERGENCY DEPLOYMENT GUIDE (10 AM DEADLINE)
+═══════════════════════════════════════════════════════════════
+
+⏰ TIME NEEDED: 15-20 MINUTES
+
+📋 WHAT THE JUDGE WANTS:
+   ✅ 1. Cloud deployment (free tier OK)
+   ✅ 2. A2A implementation  
+   ✅ 3. Published agent card at /.well-known/agent-card.json
+   ✅ 4. All capabilities through single agent
+
+🎯 YOU ALREADY HAVE ALL OF THIS! Just need to deploy.
+
+═══════════════════════════════════════════════════════════════
+              FASTEST OPTION: RAILWAY.APP (10 MIN)
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Sign Up (1 min)
+   → Go to: https://railway.app/
+   → Click "Login with GitHub"
+   → Authorize Railway
+
+STEP 2: Push to GitHub (3 min)
+   Open PowerShell in this folder and run:
+   
+   git init
+   git add .
+   git commit -m "Deploy RegulaFlow for competition"
+   
+   # Create new repo on GitHub.com, then:
+   git remote add origin https://github.com/YOUR_USERNAME/RegulaFlow.git
+   git branch -M main
+   git push -u origin main
+
+STEP 3: Deploy on Railway (5 min)
+   → Click "New Project"
+   → "Deploy from GitHub repo"
+   → Select "RegulaFlow"
+   → Railway auto-detects Python ✅
+   
+   → Add PostgreSQL:
+     • Click "+ New"
+     • Select "Database"
+     • Choose "Add PostgreSQL"
+     • Done! (auto-connects)
+   
+   → Add these variables:
+     Click your service → Variables tab:
+     
+     SECRET_KEY = your-secret-key-here-change-this
+     APP_ENV = production
+   
+   → Click "Deploy"
+   → Wait 5 minutes for build
+
+STEP 4: Get Public URL (1 min)
+   → Click on your service
+   → Go to "Settings" tab
+   → Click "Generate Domain"
+   → Copy URL: https://regulaflow-production-xxxx.up.railway.app
+
+STEP 5: TEST IT! (2 min)
+   Open these in browser:
+   
+   https://your-url/.well-known/agent-card.json
+   https://your-url/api/v1/health
+   https://your-url/docs
+
+═══════════════════════════════════════════════════════════════
+            ALTERNATIVE: RENDER.COM (15 MIN)
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Create Account
+   → https://render.com/
+   → Sign up with GitHub
+
+STEP 2: Create Database
+   → "New +" → "PostgreSQL"
+   → Name: regulaflow-db
+   → Database: regulaflow  
+   → User: regulaflow_app
+   → Plan: FREE
+   → "Create Database"
+   → 📋 COPY the "Internal Database URL"
+
+STEP 3: Deploy Backend
+   → "New +" → "Web Service"
+   → Connect GitHub repo OR paste repo URL
+   
+   Configuration:
+   Name: regulaflow-backend
+   Runtime: Python 3
+   Build: pip install -r requirements.txt
+   Start: cd backend && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+   
+   Environment Variables:
+   DATABASE_URL = [paste URL from step 2]
+   SECRET_KEY = [click Generate]
+   APP_ENV = production
+   PYTHON_VERSION = 3.11.9
+   
+   → "Create Web Service"
+   → Wait ~5 minutes
+
+STEP 4: Get URL & Test
+   Copy URL: https://regulaflow-backend-xxxx.onrender.com
+   Test same URLs as Railway option above
+
+═══════════════════════════════════════════════════════════════
+              EMAIL TO SEND TO JUDGE
+═══════════════════════════════════════════════════════════════
+
+Subject: RegulaFlow Agent Deployment - Running Apps & Tokens
+
+Hi Santhosh,
+
+Good going! Hope you had a happy and merry Christmas!
+
+Here are our running app details:
+
+**Team: [YOUR TEAM NAME]**
+
+**1. Is your agentic solution deployed on any cloud service (free tier only)?**
+✅ YES - Deployed on [Railway/Render]
+Backend URL: https://[YOUR-URL-HERE]
+
+**2. Is A2A implemented in your solution?**
+✅ YES - Full A2A v1.0 protocol implementation
+- Protocol: JSON-RPC 2.0 binding
+- Version: 1.0
+- Endpoint: https://[YOUR-URL]/a2a/v1
+- Methods: SendMessage, GetTask, ListTasks, CancelTask
+
+**3. Can you publish your agent card (.well-known/agent-card.json) and make it discoverable?**
+✅ YES - Published and discoverable
+Agent Card URL: https://[YOUR-URL]/.well-known/agent-card.json
+- Contains full agent metadata, capabilities, and skill definitions
+- Supports ETag caching
+- CORS enabled for cross-origin discovery
+
+**4. Can we publish all possible capabilities of your application through a single agent?**
+✅ YES - All capabilities accessible through "RegulaFlow Compliance Agent"
+
+Our agent exposes 3 compliance automation skills:
+1. **obligation_derivation** - Derives compliance obligations from regulatory documents
+2. **gap_triage** - Triages open compliance gaps by risk and deadline  
+3. **impact_analysis** - Analyzes regulatory change impact
+
+**Quick Test Commands:**
+```bash
+# View Agent Card
+curl https://[YOUR-URL]/.well-known/agent-card.json
+
+# Test A2A Message
+curl -X POST https://[YOUR-URL]/a2a/v1 \
+  -H "Content-Type: application/json" \
+  -H "A2A-Version: 1.0" \
+  -d '{"jsonrpc":"2.0","id":"1","method":"SendMessage","params":{"message":{"messageId":"test-1","role":"ROLE_USER","parts":[{"text":"Triage open compliance gaps"}]}}}'
+```
+
+**Additional Resources:**
+- API Documentation: https://[YOUR-URL]/docs
+- Health Check: https://[YOUR-URL]/api/v1/health
+
+**Technology Stack:**
+- Backend: Python 3.11 + FastAPI + PostgreSQL
+- A2A Protocol: v1.0 (JSON-RPC 2.0)
+- Deployment: [Railway/Render] (Free Tier)
+- Database: PostgreSQL with pgvector
+
+Please let me know if you need any additional information or access.
+
+Thanks,
+[Your Name]
+[Your Team]
+
+═══════════════════════════════════════════════════════════════
+                   TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+❌ Build fails?
+   → Check logs in Railway/Render dashboard
+   → Verify requirements.txt exists in root
+   → Ensure DATABASE_URL is set
+
+❌ Database connection error?
+   → Railway: Database auto-connects (check Variables tab)
+   → Render: Verify you copied Internal Database URL correctly
+
+❌ Agent Card returns 404?
+   → Check health endpoint works: /api/v1/health
+   → The route is at root level, not under /api/v1
+   → Check logs for startup errors
+
+❌ A2A version error?
+   → Must send header: A2A-Version: 1.0
+   → Old version 0.3 not supported
+
+═══════════════════════════════════════════════════════════════
+                 FILES READY FOR DEPLOYMENT
+═══════════════════════════════════════════════════════════════
+
+✅ requirements.txt - Python dependencies
+✅ render.yaml - Render configuration
+✅ nixpacks.toml - Railway configuration  
+✅ Procfile - Fallback deployment config
+✅ vercel.json - Frontend deployment (optional)
+
+═══════════════════════════════════════════════════════════════
+              YOU'RE READY! START NOW! 🚀
+═══════════════════════════════════════════════════════════════
+
+Choose Railway (faster) or Render, follow steps above.
+You'll be deployed in 15-20 minutes!
+
+Good luck! 💪

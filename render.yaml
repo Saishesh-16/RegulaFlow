@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: regulaflow-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd backend && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: regulaflow-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: APP_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.11.9
+
+databases:
+  - name: regulaflow-db
+    databaseName: regulaflow
+    user: regulaflow_app
+    plan: free

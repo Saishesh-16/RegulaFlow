@@ -1,0 +1,1868 @@
+{
+  "generated_at": "2026-12-27T18:24:04Z",
+  "note": "Read-only demo snapshot of the seeded RegulaFlow workspace, captured from the live REST API by scripts/generate_demo_snapshot.py. Contains synthetic demo data only.",
+  "responses": {
+    "/health": {
+      "status": "healthy",
+      "service": "regulaflow-api",
+      "version": "0.1.0"
+    },
+    "/meta": {
+      "organization": {
+        "id": "9ed17b6f-4021-416e-b587-dd32063a5e23",
+        "name": "Aurora Bank",
+        "slug": "aurora-bank"
+      },
+      "organizations": [
+        {
+          "id": "9ed17b6f-4021-416e-b587-dd32063a5e23",
+          "name": "Aurora Bank",
+          "slug": "aurora-bank"
+        }
+      ],
+      "current_user": {
+        "id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "full_name": "Vikram Mehra",
+        "email": "v.mehra@aurobank.example",
+        "role": "Operations Analyst"
+      },
+      "users": [
+        {
+          "id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+          "full_name": "Ananya Rao",
+          "email": "a.rao@aurobank.example",
+          "role": "Compliance Officer"
+        },
+        {
+          "id": "7899d42a-b454-405e-b492-06c785834b5c",
+          "full_name": "Sneha Iyer",
+          "email": "s.iyer@aurobank.example",
+          "role": "Compliance Reviewer"
+        },
+        {
+          "id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+          "full_name": "Vikram Mehra",
+          "email": "v.mehra@aurobank.example",
+          "role": "Operations Analyst"
+        }
+      ],
+      "context": {
+        "departments": [
+          {
+            "id": 7,
+            "name": "Digital Banking"
+          },
+          {
+            "id": 5,
+            "name": "Retail Banking"
+          },
+          {
+            "id": 6,
+            "name": "Risk & Compliance"
+          },
+          {
+            "id": 8,
+            "name": "Treasury"
+          }
+        ],
+        "products": [
+          {
+            "id": 7,
+            "name": "Digital Payments"
+          },
+          {
+            "id": 6,
+            "name": "Home Loans"
+          },
+          {
+            "id": 5,
+            "name": "Retail Deposits"
+          },
+          {
+            "id": 8,
+            "name": "SME Lending"
+          }
+        ],
+        "policies": [
+          {
+            "id": 6,
+            "name": "Cyber Security Policy"
+          },
+          {
+            "id": 4,
+            "name": "KYC Policy"
+          },
+          {
+            "id": 5,
+            "name": "Outsourcing Policy"
+          }
+        ],
+        "processes": [
+          {
+            "id": 4,
+            "name": "KYC Onboarding",
+            "product": "Retail Deposits"
+          },
+          {
+            "id": 5,
+            "name": "Loan Disbursement",
+            "product": "Home Loans"
+          },
+          {
+            "id": 6,
+            "name": "UPI Settlement",
+            "product": "Digital Payments"
+          }
+        ]
+      },
+      "database": {
+        "server_version": "PostgreSQL 17.6 on x86_64-windows",
+        "table_count": 31
+      },
+      "a2a": {
+        "protocol_version": "1.0",
+        "agent_card_path": "/.well-known/agent-card.json",
+        "legacy_card_path": "/.well-known/agent.json",
+        "jsonrpc_endpoint": "/a2a/v1",
+        "protocol_binding": "JSONRPC",
+        "skills": [
+          "obligation_derivation",
+          "gap_triage",
+          "impact_analysis"
+        ],
+        "capabilities": {
+          "streaming": false,
+          "push_notifications": false,
+          "extended_agent_card": false
+        },
+        "authentication": "Development access mode: trusted X-Actor-Id and X-Organization-Id headers, not production authentication."
+      }
+    },
+    "/dashboard": {
+      "counts": {
+        "circulars": 3,
+        "documents": 3,
+        "requirements": 7,
+        "obligations": 6,
+        "controls": 5,
+        "mappings": 5,
+        "assessments": 6,
+        "open_gaps": 3,
+        "evidence": 6,
+        "pending_approvals": 0,
+        "agent_runs": 4,
+        "audit_events": 23
+      },
+      "compliance_score": 74.7,
+      "obligations_by_risk": [
+        {
+          "risk_level": "high",
+          "count": 4
+        },
+        {
+          "risk_level": "medium",
+          "count": 2
+        }
+      ],
+      "recent_activity": [
+        {
+          "id": 27,
+          "action": "approval.approved",
+          "target_type": "approval",
+          "target_id": "1",
+          "status": "approved",
+          "detail": {
+            "title": "Revise high-risk KYC refresh frequency in KYC Policy",
+            "comments": null
+          },
+          "actor_name": "Ananya Rao",
+          "created_at": "2026-12-27T23:44:51.181701+05:30"
+        },
+        {
+          "id": 26,
+          "action": "agent_run.completed",
+          "target_type": "agent_run",
+          "target_id": "1af54ea4-e48b-476b-963d-0bbc63f3c503",
+          "status": "completed",
+          "detail": {
+            "agent_name": "impact_analysis"
+          },
+          "actor_name": "Ananya Rao",
+          "created_at": "2026-12-27T23:31:11.865642+05:30"
+        },
+        {
+          "id": 25,
+          "action": "agent_run.completed",
+          "target_type": "agent_run",
+          "target_id": "71b529ec-3a43-41fa-99b5-492b66f818da",
+          "status": "completed",
+          "detail": {
+            "agent_name": "gap_triage"
+          },
+          "actor_name": "Ananya Rao",
+          "created_at": "2026-12-27T23:31:07.477527+05:30"
+        },
+        {
+          "id": 24,
+          "action": "agent_run.completed",
+          "target_type": "agent_run",
+          "target_id": "a7510303-a69b-4227-85fb-53d53e71430d",
+          "status": "completed",
+          "detail": {
+            "agent_name": "obligation_derivation"
+          },
+          "actor_name": "Ananya Rao",
+          "created_at": "2026-12-27T23:31:00.771172+05:30"
+        },
+        {
+          "id": 23,
+          "action": "relationship.created",
+          "target_type": "requirement",
+          "target_id": "2c419466-dfee-4ead-8af9-4de82cbc396d",
+          "status": "completed",
+          "detail": {
+            "source": "4.2",
+            "target": "6.1",
+            "relationship_type": "amends"
+          },
+          "actor_name": "Ananya Rao",
+          "created_at": "2026-12-27T23:30:49.030204+05:30"
+        },
+        {
+          "id": 22,
+          "action": "agent_run.completed",
+          "target_type": "agent_run",
+          "target_id": "76b0bc83-ba06-4393-8b91-567326d9a4b8",
+          "status": "completed",
+          "detail": {
+            "agent_name": "obligation_derivation"
+          },
+          "actor_name": "Vikram Mehra",
+          "created_at": "2026-12-26T23:03:38.548023+05:30"
+        },
+        {
+          "id": 19,
+          "action": "approval.requested",
+          "target_type": "approval",
+          "target_id": "1",
+          "status": "pending",
+          "detail": {
+            "assignee": "Ananya Rao"
+          },
+          "actor_name": "Vikram Mehra",
+          "created_at": "2026-12-25T23:03:38.548023+05:30"
+        },
+        {
+          "id": 20,
+          "action": "approval.approved",
+          "target_type": "approval",
+          "target_id": "2",
+          "status": "approved",
+          "detail": {
+            "comments": "Approved. Ensure the checklist references the incident reporting matrix and is tested in the next drill."
+          },
+          "actor_name": "Ananya Rao",
+          "created_at": "2026-12-23T23:03:38.548023+05:30"
+        }
+      ]
+    },
+    "/library/circulars": [
+      {
+        "circular_id": "49a4baf4-54f7-46d1-a1b8-044302cfbdc2",
+        "title": "Managing Risks in Outsourcing of Financial Services (Demo Extract)",
+        "reference_number": "RBI/DEMO/2026-27/03",
+        "publication_date": "2026-08-29T23:03:38.548023+05:30",
+        "effective_date": "2026-10-28T23:03:38.548023+05:30",
+        "summary": "Demonstration extract covering due diligence and exit strategies for material outsourcing arrangements.",
+        "url": "https://www.rbi.org.in/",
+        "is_active": true,
+        "document_count": 1,
+        "requirement_count": 2
+      },
+      {
+        "circular_id": "e811010f-2449-4dcf-b3e0-7852d251bf76",
+        "title": "Cyber Security Framework for Payment Systems (Demo Extract)",
+        "reference_number": "RBI/DEMO/2026-27/02",
+        "publication_date": "2026-07-30T23:03:38.548023+05:30",
+        "effective_date": "2026-09-28T23:03:38.548023+05:30",
+        "summary": "Demonstration extract covering security operations, incident reporting and crisis management for payment system operators.",
+        "url": "https://www.rbi.org.in/",
+        "is_active": true,
+        "document_count": 1,
+        "requirement_count": 3
+      },
+      {
+        "circular_id": "57e3314c-595d-4ce3-bdf8-e11171da44b3",
+        "title": "Master Direction – Know Your Customer (KYC) Direction (Demo Extract)",
+        "reference_number": "RBI/DEMO/2026-27/01",
+        "publication_date": "2026-06-10T23:03:38.548023+05:30",
+        "effective_date": "2026-08-29T23:03:38.548023+05:30",
+        "summary": "Demonstration extract covering customer due diligence and periodic KYC updation requirements for regulated entities.",
+        "url": "https://www.rbi.org.in/",
+        "is_active": true,
+        "document_count": 1,
+        "requirement_count": 2
+      }
+    ],
+    "/library/documents": [
+      {
+        "document_id": "debb6086-3b5f-4306-ae5c-df90a2234f2d",
+        "circular_id": "57e3314c-595d-4ce3-bdf8-e11171da44b3",
+        "circular_title": "Master Direction – Know Your Customer (KYC) Direction (Demo Extract)",
+        "circular_reference": "RBI/DEMO/2026-27/01",
+        "title": "KYC Master Direction – Demo Extract",
+        "reference_code": "RBI/DEMO/2026-27/01-EXT",
+        "publication_date": "2026-06-10T23:03:38.548023+05:30",
+        "effective_date": "2026-08-29T23:03:38.548023+05:30",
+        "is_public_domain": true,
+        "is_active": true,
+        "requirement_count": 2,
+        "current_version": 1,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "document_id": "ff33bf31-6e92-4ce7-a2a2-51b12f2ce23e",
+        "circular_id": "e811010f-2449-4dcf-b3e0-7852d251bf76",
+        "circular_title": "Cyber Security Framework for Payment Systems (Demo Extract)",
+        "circular_reference": "RBI/DEMO/2026-27/02",
+        "title": "Cyber Security Framework – Demo Extract",
+        "reference_code": "RBI/DEMO/2026-27/02-EXT",
+        "publication_date": "2026-07-30T23:03:38.548023+05:30",
+        "effective_date": "2026-09-28T23:03:38.548023+05:30",
+        "is_public_domain": true,
+        "is_active": true,
+        "requirement_count": 3,
+        "current_version": 1,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "document_id": "4ad9c99d-9d4f-4b75-9fe7-462a54bfd837",
+        "circular_id": "49a4baf4-54f7-46d1-a1b8-044302cfbdc2",
+        "circular_title": "Managing Risks in Outsourcing of Financial Services (Demo Extract)",
+        "circular_reference": "RBI/DEMO/2026-27/03",
+        "title": "Outsourcing Guidelines – Demo Extract",
+        "reference_code": "RBI/DEMO/2026-27/03-EXT",
+        "publication_date": "2026-08-29T23:03:38.548023+05:30",
+        "effective_date": "2026-10-28T23:03:38.548023+05:30",
+        "is_public_domain": true,
+        "is_active": true,
+        "requirement_count": 2,
+        "current_version": 1,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      }
+    ],
+    "/library/requirements": [
+      {
+        "requirement_id": "2c419466-dfee-4ead-8af9-4de82cbc396d",
+        "document_id": "debb6086-3b5f-4306-ae5c-df90a2234f2d",
+        "document_title": "KYC Master Direction – Demo Extract",
+        "circular_reference": "RBI/DEMO/2026-27/01",
+        "reference_code": "4.2",
+        "section_reference": "Section 4.2 – Periodic KYC updation",
+        "clause_text": "Regulated entities shall carry out periodic updation of KYC for existing customers based on risk categorisation. High-risk customers shall be reviewed at least annually and low-risk customers at least once every three years.",
+        "is_current": true,
+        "obligation_count": 1,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "requirement_id": "419ce9cc-51ad-4f64-886a-9753fcff2112",
+        "document_id": "debb6086-3b5f-4306-ae5c-df90a2234f2d",
+        "document_title": "KYC Master Direction – Demo Extract",
+        "circular_reference": "RBI/DEMO/2026-27/01",
+        "reference_code": "6.1",
+        "section_reference": "Section 6.1 – Customer Due Diligence",
+        "clause_text": "Regulated entities shall complete customer due diligence and verify the identity and address of the customer before activating an account or establishing a business relationship.",
+        "is_current": true,
+        "obligation_count": 1,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "requirement_id": "13aa5b80-d765-47c8-8415-2e71ce0952fa",
+        "document_id": "ff33bf31-6e92-4ce7-a2a2-51b12f2ce23e",
+        "document_title": "Cyber Security Framework – Demo Extract",
+        "circular_reference": "RBI/DEMO/2026-27/02",
+        "reference_code": "II.5",
+        "section_reference": "Chapter II.5 – Security operations",
+        "clause_text": "A Security Operations Centre shall monitor payment system infrastructure on a 24x7 basis and escalate anomalous events to the incident management team.",
+        "is_current": true,
+        "obligation_count": 1,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "requirement_id": "67f3e2a3-3a44-4780-9de2-e5d2547be599",
+        "document_id": "ff33bf31-6e92-4ce7-a2a2-51b12f2ce23e",
+        "document_title": "Cyber Security Framework – Demo Extract",
+        "circular_reference": "RBI/DEMO/2026-27/02",
+        "reference_code": "III.4",
+        "section_reference": "Chapter III.4 – Incident reporting",
+        "clause_text": "Cyber security incidents shall be reported to the Reserve Bank within six hours of detection, along with a preliminary root cause analysis and remediation plan.",
+        "is_current": true,
+        "obligation_count": 1,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "requirement_id": "416bd0e4-ce86-4a5a-92db-6e77b5a2f957",
+        "document_id": "4ad9c99d-9d4f-4b75-9fe7-462a54bfd837",
+        "document_title": "Outsourcing Guidelines – Demo Extract",
+        "circular_reference": "RBI/DEMO/2026-27/03",
+        "reference_code": "IV.1",
+        "section_reference": "Chapter IV.1 – Due diligence",
+        "clause_text": "Regulated entities shall conduct appropriate due diligence of service providers before entering into outsourcing arrangements, including assessment of financial soundness, reputation and capability.",
+        "is_current": true,
+        "obligation_count": 1,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "requirement_id": "f4bbbb73-c8a0-42d9-8f86-06d5960e9989",
+        "document_id": "ff33bf31-6e92-4ce7-a2a2-51b12f2ce23e",
+        "document_title": "Cyber Security Framework – Demo Extract",
+        "circular_reference": "RBI/DEMO/2026-27/02",
+        "reference_code": "IV.2",
+        "section_reference": "Chapter IV.2 – Cyber crisis management plan",
+        "clause_text": "Regulated entities shall maintain a board-approved cyber crisis management plan that is tested at least annually through tabletop exercises.",
+        "is_current": true,
+        "obligation_count": 0,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "requirement_id": "efa19a30-deae-4701-af48-05f67458f41f",
+        "document_id": "4ad9c99d-9d4f-4b75-9fe7-462a54bfd837",
+        "document_title": "Outsourcing Guidelines – Demo Extract",
+        "circular_reference": "RBI/DEMO/2026-27/03",
+        "reference_code": "IV.3",
+        "section_reference": "Chapter IV.3 – Exit strategy",
+        "clause_text": "Regulated entities shall maintain a documented exit strategy for material outsourcing arrangements to ensure continuity of services if the service provider fails or the arrangement is terminated.",
+        "is_current": true,
+        "obligation_count": 1,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      }
+    ],
+    "/library/relationships": [
+      {
+        "relationship_id": "d6405ee4-550e-4683-b5c3-e06644b730dc",
+        "source_requirement_id": "2c419466-dfee-4ead-8af9-4de82cbc396d",
+        "source_reference": "4.2",
+        "target_requirement_id": "419ce9cc-51ad-4f64-886a-9753fcff2112",
+        "target_reference": "6.1",
+        "relationship_type": "amends",
+        "created_at": "2026-12-27T23:30:49.030204+05:30"
+      }
+    ],
+    "/obligations": [
+      {
+        "id": 8,
+        "name": "Complete CDD verification before account activation",
+        "description": "Verify customer identity and address before any account or relationship is activated.",
+        "risk_level": "high",
+        "is_active": true,
+        "requirement_id": "419ce9cc-51ad-4f64-886a-9753fcff2112",
+        "requirement_reference": "6.1",
+        "requirement_section": "Section 6.1 – Customer Due Diligence",
+        "requirement_clause": "Regulated entities shall complete customer due diligence and verify the identity and address of the customer before activating an account or establishing a business relationship.",
+        "document_id": "debb6086-3b5f-4306-ae5c-df90a2234f2d",
+        "document_title": "KYC Master Direction – Demo Extract",
+        "control_count": 1,
+        "assessment_count": 1,
+        "open_gap_count": 0,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 11,
+        "name": "Conduct due diligence of outsourcing service providers",
+        "description": "Assess financial soundness, reputation and capability of service providers before onboarding and periodically thereafter.",
+        "risk_level": "medium",
+        "is_active": true,
+        "requirement_id": "416bd0e4-ce86-4a5a-92db-6e77b5a2f957",
+        "requirement_reference": "IV.1",
+        "requirement_section": "Chapter IV.1 – Due diligence",
+        "requirement_clause": "Regulated entities shall conduct appropriate due diligence of service providers before entering into outsourcing arrangements, including assessment of financial soundness, reputation and capability.",
+        "document_id": "4ad9c99d-9d4f-4b75-9fe7-462a54bfd837",
+        "document_title": "Outsourcing Guidelines – Demo Extract",
+        "control_count": 1,
+        "assessment_count": 1,
+        "open_gap_count": 1,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 12,
+        "name": "Maintain exit strategy for material outsourcing arrangements",
+        "description": "Document and periodically test exit strategies for every material outsourcing arrangement.",
+        "risk_level": "medium",
+        "is_active": true,
+        "requirement_id": "efa19a30-deae-4701-af48-05f67458f41f",
+        "requirement_reference": "IV.3",
+        "requirement_section": "Chapter IV.3 – Exit strategy",
+        "requirement_clause": "Regulated entities shall maintain a documented exit strategy for material outsourcing arrangements to ensure continuity of services if the service provider fails or the arrangement is terminated.",
+        "document_id": "4ad9c99d-9d4f-4b75-9fe7-462a54bfd837",
+        "document_title": "Outsourcing Guidelines – Demo Extract",
+        "control_count": 0,
+        "assessment_count": 1,
+        "open_gap_count": 1,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 10,
+        "name": "Monitor payment infrastructure 24x7 through the Security Operations Centre",
+        "description": "Operate continuous monitoring of payment systems and escalate anomalous events to the incident management team.",
+        "risk_level": "high",
+        "is_active": true,
+        "requirement_id": "13aa5b80-d765-47c8-8415-2e71ce0952fa",
+        "requirement_reference": "II.5",
+        "requirement_section": "Chapter II.5 – Security operations",
+        "requirement_clause": "A Security Operations Centre shall monitor payment system infrastructure on a 24x7 basis and escalate anomalous events to the incident management team.",
+        "document_id": "ff33bf31-6e92-4ce7-a2a2-51b12f2ce23e",
+        "document_title": "Cyber Security Framework – Demo Extract",
+        "control_count": 1,
+        "assessment_count": 1,
+        "open_gap_count": 0,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 7,
+        "name": "Perform annual KYC updation for high-risk customers",
+        "description": "Review and refresh KYC records for all high-risk customers at least once every year.",
+        "risk_level": "high",
+        "is_active": true,
+        "requirement_id": "2c419466-dfee-4ead-8af9-4de82cbc396d",
+        "requirement_reference": "4.2",
+        "requirement_section": "Section 4.2 – Periodic KYC updation",
+        "requirement_clause": "Regulated entities shall carry out periodic updation of KYC for existing customers based on risk categorisation. High-risk customers shall be reviewed at least annually and low-risk customers at least once every three years.",
+        "document_id": "debb6086-3b5f-4306-ae5c-df90a2234f2d",
+        "document_title": "KYC Master Direction – Demo Extract",
+        "control_count": 1,
+        "assessment_count": 1,
+        "open_gap_count": 0,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 9,
+        "name": "Report cyber security incidents to RBI within six hours",
+        "description": "Escalate detected cyber incidents and submit the initial report to the regulator within six hours of detection.",
+        "risk_level": "high",
+        "is_active": true,
+        "requirement_id": "67f3e2a3-3a44-4780-9de2-e5d2547be599",
+        "requirement_reference": "III.4",
+        "requirement_section": "Chapter III.4 – Incident reporting",
+        "requirement_clause": "Cyber security incidents shall be reported to the Reserve Bank within six hours of detection, along with a preliminary root cause analysis and remediation plan.",
+        "document_id": "ff33bf31-6e92-4ce7-a2a2-51b12f2ce23e",
+        "document_title": "Cyber Security Framework – Demo Extract",
+        "control_count": 1,
+        "assessment_count": 1,
+        "open_gap_count": 1,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      }
+    ],
+    "/controls": [
+      {
+        "id": 6,
+        "name": "Customer Due Diligence Verification",
+        "created_at": "2026-12-27T23:03:38.527885+05:30",
+        "mapping_count": 1,
+        "mapped_obligations": [
+          "Complete CDD verification before account activation"
+        ]
+      },
+      {
+        "id": 9,
+        "name": "Incident Response Drills",
+        "created_at": "2026-12-27T23:03:38.527885+05:30",
+        "mapping_count": 1,
+        "mapped_obligations": [
+          "Report cyber security incidents to RBI within six hours"
+        ]
+      },
+      {
+        "id": 10,
+        "name": "Outsourcing Due Diligence",
+        "created_at": "2026-12-27T23:03:38.527885+05:30",
+        "mapping_count": 1,
+        "mapped_obligations": [
+          "Conduct due diligence of outsourcing service providers"
+        ]
+      },
+      {
+        "id": 7,
+        "name": "Periodic KYC Review",
+        "created_at": "2026-12-27T23:03:38.527885+05:30",
+        "mapping_count": 1,
+        "mapped_obligations": [
+          "Perform annual KYC updation for high-risk customers"
+        ]
+      },
+      {
+        "id": 8,
+        "name": "Transaction Monitoring Alert Review",
+        "created_at": "2026-12-27T23:03:38.527885+05:30",
+        "mapping_count": 1,
+        "mapped_obligations": [
+          "Monitor payment infrastructure 24x7 through the Security Operations Centre"
+        ]
+      }
+    ],
+    "/controls/mappings": [
+      {
+        "id": 10,
+        "obligation_id": 11,
+        "obligation_name": "Conduct due diligence of outsourcing service providers",
+        "risk_level": "medium",
+        "control_id": 10,
+        "control_name": "Outsourcing Due Diligence",
+        "mapping_notes": "Standard due diligence template with risk scoring.",
+        "weight": 3
+      },
+      {
+        "id": 9,
+        "obligation_id": 10,
+        "obligation_name": "Monitor payment infrastructure 24x7 through the Security Operations Centre",
+        "risk_level": "high",
+        "control_id": 8,
+        "control_name": "Transaction Monitoring Alert Review",
+        "mapping_notes": "24x7 SOC queue with defined escalation thresholds.",
+        "weight": 2
+      },
+      {
+        "id": 8,
+        "obligation_id": 9,
+        "obligation_name": "Report cyber security incidents to RBI within six hours",
+        "risk_level": "high",
+        "control_id": 9,
+        "control_name": "Incident Response Drills",
+        "mapping_notes": "Escalation runbook validated through quarterly drills.",
+        "weight": 2
+      },
+      {
+        "id": 7,
+        "obligation_id": 8,
+        "obligation_name": "Complete CDD verification before account activation",
+        "risk_level": "high",
+        "control_id": 6,
+        "control_name": "Customer Due Diligence Verification",
+        "mapping_notes": "Mandatory onboarding checklist before activation.",
+        "weight": 3
+      },
+      {
+        "id": 6,
+        "obligation_id": 7,
+        "obligation_name": "Perform annual KYC updation for high-risk customers",
+        "risk_level": "high",
+        "control_id": 7,
+        "control_name": "Periodic KYC Review",
+        "mapping_notes": "Annual refresh cycle with risk-based sampling.",
+        "weight": 3
+      }
+    ],
+    "/assessments": [
+      {
+        "id": 12,
+        "name": "Maintain exit strategy for material outsourcing arrangements – Q3 FY27 review",
+        "obligation_id": 12,
+        "obligation_name": "Maintain exit strategy for material outsourcing arrangements",
+        "risk_level": "medium",
+        "assessment_date": "2026-12-22T23:03:38.548023+05:30",
+        "score": 55,
+        "reviewer_notes": "Exit plans are documented for 4 of 7 material outsourcing arrangements.",
+        "is_active": true,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 11,
+        "name": "Conduct due diligence of outsourcing service providers – Q3 FY27 review",
+        "obligation_id": 11,
+        "obligation_name": "Conduct due diligence of outsourcing service providers",
+        "risk_level": "medium",
+        "assessment_date": "2026-12-19T23:03:38.548023+05:30",
+        "score": 76,
+        "reviewer_notes": "Vendor due diligence templates were updated. Three legacy vendors are pending reassessment.",
+        "is_active": true,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 9,
+        "name": "Report cyber security incidents to RBI within six hours – Q3 FY27 review",
+        "obligation_id": 9,
+        "obligation_name": "Report cyber security incidents to RBI within six hours",
+        "risk_level": "high",
+        "assessment_date": "2026-12-17T23:03:38.548023+05:30",
+        "score": 62,
+        "reviewer_notes": "Six-hour reporting runbook exists, but the last tabletop drill exposed escalation delays for third-party incidents.",
+        "is_active": true,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 10,
+        "name": "Monitor payment infrastructure 24x7 through the Security Operations Centre – Q3 FY27 review",
+        "obligation_id": 10,
+        "obligation_name": "Monitor payment infrastructure 24x7 through the Security Operations Centre",
+        "risk_level": "high",
+        "assessment_date": "2026-12-15T23:03:38.548023+05:30",
+        "score": 80,
+        "reviewer_notes": "SOC monitoring covers payment infrastructure. One alert backlog item remains under review.",
+        "is_active": true,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 8,
+        "name": "Complete CDD verification before account activation – Q3 FY27 review",
+        "obligation_id": 8,
+        "obligation_name": "Complete CDD verification before account activation",
+        "risk_level": "high",
+        "assessment_date": "2026-12-09T23:03:38.548023+05:30",
+        "score": 91,
+        "reviewer_notes": "CDD checklist is embedded in the onboarding workflow. Sample testing of 40 accounts found no exceptions.",
+        "is_active": true,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 7,
+        "name": "Perform annual KYC updation for high-risk customers – Q3 FY27 review",
+        "obligation_id": 7,
+        "obligation_name": "Perform annual KYC updation for high-risk customers",
+        "risk_level": "high",
+        "assessment_date": "2026-12-07T23:03:38.548023+05:30",
+        "score": 84,
+        "reviewer_notes": "Annual refresh completed for 92% of high-risk customers; the remaining cohort is tracked under a remediation task.",
+        "is_active": true,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      }
+    ],
+    "/gaps": [
+      {
+        "id": 5,
+        "name": "Outsourcing exit strategies incomplete",
+        "description": "Exit strategies are not documented for three material outsourcing arrangements identified in the Q3 review.",
+        "obligation_id": 12,
+        "obligation_name": "Maintain exit strategy for material outsourcing arrangements",
+        "risk_level": "medium",
+        "remediation_deadline": "2026-12-24T23:03:38.548023+05:30",
+        "is_resolved": false,
+        "task_count": 1,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 6,
+        "name": "Cyber incident reporting timeline gaps",
+        "description": "The incident escalation runbook does not meet the six-hour reporting timeline for third-party incidents.",
+        "obligation_id": 9,
+        "obligation_name": "Report cyber security incidents to RBI within six hours",
+        "risk_level": "high",
+        "remediation_deadline": "2027-01-06T23:03:38.548023+05:30",
+        "is_resolved": false,
+        "task_count": 1,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 7,
+        "name": "Legacy vendor due diligence reassessment pending",
+        "description": "Three legacy outsourcing vendors have not been reassessed under the current due diligence template.",
+        "obligation_id": 11,
+        "obligation_name": "Conduct due diligence of outsourcing service providers",
+        "risk_level": "medium",
+        "remediation_deadline": "2027-01-17T23:03:38.548023+05:30",
+        "is_resolved": false,
+        "task_count": 1,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 8,
+        "name": "High-risk KYC refresh backlog",
+        "description": "A backlog of high-risk customer KYC records required annual refresh.",
+        "obligation_id": 7,
+        "obligation_name": "Perform annual KYC updation for high-risk customers",
+        "risk_level": "high",
+        "remediation_deadline": "2026-12-12T23:03:38.548023+05:30",
+        "is_resolved": true,
+        "task_count": 1,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      }
+    ],
+    "/remediation-tasks": [
+      {
+        "id": 8,
+        "name": "Complete annual KYC refresh for remaining high-risk customers",
+        "gap_id": 8,
+        "gap_name": "High-risk KYC refresh backlog",
+        "gap_description": "A backlog of high-risk customer KYC records required annual refresh.",
+        "obligation_name": "Perform annual KYC updation for high-risk customers",
+        "assignee_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "assignee_name": "Vikram Mehra",
+        "status": "done",
+        "due_date": "2026-12-22T23:03:38.548023+05:30",
+        "completed_at": "2026-12-21T23:03:38.548023+05:30",
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 5,
+        "name": "Draft exit plans for three material outsourcing vendors",
+        "gap_id": 5,
+        "gap_name": "Outsourcing exit strategies incomplete",
+        "gap_description": "Exit strategies are not documented for three material outsourcing arrangements identified in the Q3 review.",
+        "obligation_name": "Maintain exit strategy for material outsourcing arrangements",
+        "assignee_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "assignee_name": "Vikram Mehra",
+        "status": "in_progress",
+        "due_date": "2027-01-01T23:03:38.548023+05:30",
+        "completed_at": null,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 6,
+        "name": "Update incident escalation runbook for third-party events",
+        "gap_id": 6,
+        "gap_name": "Cyber incident reporting timeline gaps",
+        "gap_description": "The incident escalation runbook does not meet the six-hour reporting timeline for third-party incidents.",
+        "obligation_name": "Report cyber security incidents to RBI within six hours",
+        "assignee_id": "7899d42a-b454-405e-b492-06c785834b5c",
+        "assignee_name": "Sneha Iyer",
+        "status": "pending",
+        "due_date": "2027-01-03T23:03:38.548023+05:30",
+        "completed_at": null,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 7,
+        "name": "Complete reassessment of three legacy vendors",
+        "gap_id": 7,
+        "gap_name": "Legacy vendor due diligence reassessment pending",
+        "gap_description": "Three legacy outsourcing vendors have not been reassessed under the current due diligence template.",
+        "obligation_name": "Conduct due diligence of outsourcing service providers",
+        "assignee_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+        "assignee_name": "Ananya Rao",
+        "status": "pending",
+        "due_date": "2027-01-10T23:03:38.548023+05:30",
+        "completed_at": null,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      }
+    ],
+    "/evidence": [
+      {
+        "id": 10,
+        "title": "Outsourcing exit plan register",
+        "description": "Register of material outsourcing arrangements and exit plan status (demo reference; file is not stored).",
+        "obligation_id": 12,
+        "obligation_name": "Maintain exit strategy for material outsourcing arrangements",
+        "assessment_id": 12,
+        "assessment_score": 55,
+        "control_id": null,
+        "control_name": null,
+        "source_document_id": "4ad9c99d-9d4f-4b75-9fe7-462a54bfd837",
+        "source_document_title": "Outsourcing Guidelines – Demo Extract",
+        "file_path": "/demo/evidence/exit-plan-register.pdf",
+        "file_type": "application/pdf",
+        "uploaded_at": "2026-12-27T23:03:38.527885+05:30",
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 9,
+        "title": "Vendor due diligence sample testing workbook",
+        "description": "Sample testing of vendor due diligence files for eight service providers (demo reference; file is not stored).",
+        "obligation_id": 11,
+        "obligation_name": "Conduct due diligence of outsourcing service providers",
+        "assessment_id": 11,
+        "assessment_score": 76,
+        "control_id": 10,
+        "control_name": "Outsourcing Due Diligence",
+        "source_document_id": "4ad9c99d-9d4f-4b75-9fe7-462a54bfd837",
+        "source_document_title": "Outsourcing Guidelines – Demo Extract",
+        "file_path": "/demo/evidence/vendor-due-diligence-sample.xlsx",
+        "file_type": "application/vnd.ms-excel",
+        "uploaded_at": "2026-12-27T23:03:38.527885+05:30",
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 8,
+        "title": "SOC alert backlog review",
+        "description": "Review of the single open alert backlog item and triage decisions (demo reference; file is not stored).",
+        "obligation_id": 10,
+        "obligation_name": "Monitor payment infrastructure 24x7 through the Security Operations Centre",
+        "assessment_id": 10,
+        "assessment_score": 80,
+        "control_id": 8,
+        "control_name": "Transaction Monitoring Alert Review",
+        "source_document_id": "ff33bf31-6e92-4ce7-a2a2-51b12f2ce23e",
+        "source_document_title": "Cyber Security Framework – Demo Extract",
+        "file_path": "/demo/evidence/soc-alert-backlog.md",
+        "file_type": "text/markdown",
+        "uploaded_at": "2026-12-27T23:03:38.527885+05:30",
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 7,
+        "title": "Cyber incident tabletop drill notes",
+        "description": "Facilitator notes and observations from the most recent incident response tabletop exercise (demo reference; file is not stored).",
+        "obligation_id": 9,
+        "obligation_name": "Report cyber security incidents to RBI within six hours",
+        "assessment_id": 9,
+        "assessment_score": 62,
+        "control_id": 9,
+        "control_name": "Incident Response Drills",
+        "source_document_id": "ff33bf31-6e92-4ce7-a2a2-51b12f2ce23e",
+        "source_document_title": "Cyber Security Framework – Demo Extract",
+        "file_path": "/demo/evidence/cyber-drill-notes.md",
+        "file_type": "text/markdown",
+        "uploaded_at": "2026-12-27T23:03:38.527885+05:30",
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 6,
+        "title": "Account opening CDD sample testing results",
+        "description": "Sample testing of CDD evidence for 40 newly opened accounts (demo reference; file is not stored).",
+        "obligation_id": 8,
+        "obligation_name": "Complete CDD verification before account activation",
+        "assessment_id": 8,
+        "assessment_score": 91,
+        "control_id": 6,
+        "control_name": "Customer Due Diligence Verification",
+        "source_document_id": "debb6086-3b5f-4306-ae5c-df90a2234f2d",
+        "source_document_title": "KYC Master Direction – Demo Extract",
+        "file_path": "/demo/evidence/cdd-sample-testing.pdf",
+        "file_type": "application/pdf",
+        "uploaded_at": "2026-12-27T23:03:38.527885+05:30",
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 5,
+        "title": "KYC refresh completion report – Q3 FY27",
+        "description": "Coverage report showing annual refresh completion for the high-risk customer segment (demo reference; file is not stored).",
+        "obligation_id": 7,
+        "obligation_name": "Perform annual KYC updation for high-risk customers",
+        "assessment_id": 7,
+        "assessment_score": 84,
+        "control_id": 7,
+        "control_name": "Periodic KYC Review",
+        "source_document_id": "debb6086-3b5f-4306-ae5c-df90a2234f2d",
+        "source_document_title": "KYC Master Direction – Demo Extract",
+        "file_path": "/demo/evidence/kyc-refresh-report-q3.pdf",
+        "file_type": "application/pdf",
+        "uploaded_at": "2026-12-27T23:03:38.527885+05:30",
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      }
+    ],
+    "/approvals": [
+      {
+        "id": 3,
+        "title": "Retire manual vendor due diligence tracker",
+        "description": "Retire the spreadsheet tracker now that due diligence templates have been updated.",
+        "status": "rejected",
+        "requester_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "requester_name": "Vikram Mehra",
+        "requester_email": "v.mehra@aurobank.example",
+        "assignee_id": "7899d42a-b454-405e-b492-06c785834b5c",
+        "assignee_name": "Sneha Iyer",
+        "assignee_email": "s.iyer@aurobank.example",
+        "decision_date": "2026-12-18T23:03:38.548023+05:30",
+        "decision_comments": "Rejected. The tracker remains the system of record until the new workflow is independently tested and audited.",
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 2,
+        "title": "Add six-hour cyber incident escalation checklist",
+        "description": "Add a checklist to the incident escalation runbook to evidence the six-hour regulatory reporting timeline.",
+        "status": "approved",
+        "requester_id": "7899d42a-b454-405e-b492-06c785834b5c",
+        "requester_name": "Sneha Iyer",
+        "requester_email": "s.iyer@aurobank.example",
+        "assignee_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+        "assignee_name": "Ananya Rao",
+        "assignee_email": "a.rao@aurobank.example",
+        "decision_date": "2026-12-23T23:03:38.548023+05:30",
+        "decision_comments": "Approved. Ensure the checklist references the incident reporting matrix and is tested in the next drill.",
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      },
+      {
+        "id": 1,
+        "title": "Revise high-risk KYC refresh frequency in KYC Policy",
+        "description": "Update the KYC Policy to require annual refresh for high-risk customers and align the Periodic KYC Review control description.",
+        "status": "approved",
+        "requester_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "requester_name": "Vikram Mehra",
+        "requester_email": "v.mehra@aurobank.example",
+        "assignee_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+        "assignee_name": "Ananya Rao",
+        "assignee_email": "a.rao@aurobank.example",
+        "decision_date": "2026-12-27T23:44:51.188971+05:30",
+        "decision_comments": null,
+        "created_at": "2026-12-27T23:03:38.527885+05:30"
+      }
+    ],
+    "/agents/catalog": [
+      {
+        "name": "obligation_derivation",
+        "title": "Obligation derivation",
+        "description": "Scans current regulatory requirements and identifies those with no active obligation, proposing a name and risk level for each.",
+        "tags": [
+          "regulatory",
+          "obligations",
+          "derivation",
+          "compliance"
+        ],
+        "examples": [
+          "Derive obligations from the current regulatory requirements.",
+          "Which current requirements are not covered by an active obligation?"
+        ],
+        "input_fields": [],
+        "protocols": [
+          "rest",
+          "a2a"
+        ]
+      },
+      {
+        "name": "gap_triage",
+        "title": "Gap triage",
+        "description": "Reviews unresolved compliance gaps and prioritises them as critical, high or medium using remediation deadlines and obligation risk.",
+        "tags": [
+          "compliance",
+          "gaps",
+          "triage",
+          "prioritisation",
+          "risk"
+        ],
+        "examples": [
+          "Triage open compliance gaps by deadline and risk.",
+          "Which unresolved gaps are overdue or due within 14 days?"
+        ],
+        "input_fields": [],
+        "protocols": [
+          "rest",
+          "a2a"
+        ]
+      },
+      {
+        "name": "impact_analysis",
+        "title": "Impact analysis",
+        "description": "Traces a regulatory document or circular through to affected obligations, control coverage and requirements that still lack an obligation. Supply document_id and/or circular_id as a JSON DataPart (application/json) or in metadata.inputPayload.",
+        "tags": [
+          "regulatory",
+          "impact",
+          "obligations",
+          "controls",
+          "documents"
+        ],
+        "examples": [
+          "Assess the impact of a regulatory document on obligations and controls.",
+          "Trace affected obligations and control coverage for a circular."
+        ],
+        "input_fields": [
+          "document_id",
+          "circular_id"
+        ],
+        "protocols": [
+          "rest",
+          "a2a"
+        ]
+      }
+    ],
+    "/agents/runs": [
+      {
+        "run_id": "1af54ea4-e48b-476b-963d-0bbc63f3c503",
+        "agent_name": "impact_analysis",
+        "status": "completed",
+        "user_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+        "user_name": "Ananya Rao",
+        "input_payload": {
+          "document_id": "ff33bf31-6e92-4ce7-a2a2-51b12f2ce23e"
+        },
+        "output_payload": {
+          "agent": "impact_analysis",
+          "scope": {
+            "circular_id": null,
+            "document_id": "ff33bf31-6e92-4ce7-a2a2-51b12f2ce23e",
+            "document_title": "Cyber Security Framework – Demo Extract"
+          },
+          "affected_obligations": [
+            {
+              "covered": true,
+              "risk_level": "high",
+              "control_count": 1,
+              "obligation_id": 10,
+              "obligation_name": "Monitor payment infrastructure 24x7 through the Security Operations Centre",
+              "requirement_reference": "II.5"
+            },
+            {
+              "covered": true,
+              "risk_level": "high",
+              "control_count": 1,
+              "obligation_id": 9,
+              "obligation_name": "Report cyber security incidents to RBI within six hours",
+              "requirement_reference": "III.4"
+            }
+          ],
+          "requirements_in_scope": 3,
+          "unmapped_obligation_count": 0,
+          "requirements_without_obligation": [
+            {
+              "document_title": "Cyber Security Framework – Demo Extract",
+              "reference_code": "IV.2",
+              "requirement_id": "f4bbbb73-c8a0-42d9-8f86-06d5960e9989"
+            }
+          ]
+        },
+        "started_at": "2026-12-27T23:31:11.868990+05:30",
+        "completed_at": "2026-12-27T23:31:11.880995+05:30",
+        "step_count": 3
+      },
+      {
+        "run_id": "71b529ec-3a43-41fa-99b5-492b66f818da",
+        "agent_name": "gap_triage",
+        "status": "completed",
+        "user_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+        "user_name": "Ananya Rao",
+        "input_payload": {},
+        "output_payload": {
+          "agent": "gap_triage",
+          "items": [
+            {
+              "name": "Outsourcing exit strategies incomplete",
+              "gap_id": 5,
+              "priority": "critical",
+              "risk_level": "medium",
+              "obligation_name": "Maintain exit strategy for material outsourcing arrangements",
+              "days_to_deadline": -4,
+              "remediation_deadline": "2026-12-24T23:03:38.548023+05:30"
+            },
+            {
+              "name": "Cyber incident reporting timeline gaps",
+              "gap_id": 6,
+              "priority": "high",
+              "risk_level": "high",
+              "obligation_name": "Report cyber security incidents to RBI within six hours",
+              "days_to_deadline": 9,
+              "remediation_deadline": "2027-01-06T23:03:38.548023+05:30"
+            },
+            {
+              "name": "Legacy vendor due diligence reassessment pending",
+              "gap_id": 7,
+              "priority": "medium",
+              "risk_level": "medium",
+              "obligation_name": "Conduct due diligence of outsourcing service providers",
+              "days_to_deadline": 20,
+              "remediation_deadline": "2027-01-17T23:03:38.548023+05:30"
+            }
+          ],
+          "overdue": 1,
+          "due_soon": 1,
+          "open_gaps": 3
+        },
+        "started_at": "2026-12-27T23:31:07.480677+05:30",
+        "completed_at": "2026-12-27T23:31:07.488279+05:30",
+        "step_count": 2
+      },
+      {
+        "run_id": "a7510303-a69b-4227-85fb-53d53e71430d",
+        "agent_name": "obligation_derivation",
+        "status": "completed",
+        "user_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+        "user_name": "Ananya Rao",
+        "input_payload": {},
+        "output_payload": {
+          "agent": "obligation_derivation",
+          "suggestions": [
+            {
+              "risk_level": "high",
+              "clause_excerpt": "Regulated entities shall maintain a board-approved cyber crisis management plan that is tested at least annually through tabletop exercises.",
+              "document_title": "Cyber Security Framework – Demo Extract",
+              "reference_code": "IV.2",
+              "requirement_id": "f4bbbb73-c8a0-42d9-8f86-06d5960e9989",
+              "suggested_name": "Comply with Chapter IV.2 – Cyber crisis management plan – Cyber Security Framework – Demo Extract",
+              "section_reference": "Chapter IV.2 – Cyber crisis management plan",
+              "circular_reference": "RBI/DEMO/2026-27/02"
+            }
+          ],
+          "covered_requirements": 6,
+          "uncovered_requirements": 1,
+          "total_current_requirements": 7
+        },
+        "started_at": "2026-12-27T23:31:00.773094+05:30",
+        "completed_at": "2026-12-27T23:31:00.780860+05:30",
+        "step_count": 3
+      },
+      {
+        "run_id": "76b0bc83-ba06-4393-8b91-567326d9a4b8",
+        "agent_name": "obligation_derivation",
+        "status": "completed",
+        "user_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "user_name": "Vikram Mehra",
+        "input_payload": {
+          "scope": "all current requirements"
+        },
+        "output_payload": {
+          "agent": "obligation_derivation",
+          "suggestions": [
+            {
+              "risk_level": "high",
+              "clause_excerpt": "Regulated entities shall maintain a board-approved cyber crisis management plan that is tested at least annually through tabletop exercises.",
+              "document_title": "Cyber Security Framework – Demo Extract",
+              "reference_code": "IV.2",
+              "requirement_id": "f4bbbb73-c8a0-42d9-8f86-06d5960e9989",
+              "suggested_name": "Comply with Chapter IV.2 – Cyber crisis management plan – Cyber Security Framework – Demo Extract",
+              "section_reference": "Chapter IV.2 – Cyber crisis management plan",
+              "circular_reference": "RBI/DEMO/2026-27/02"
+            }
+          ],
+          "covered_requirements": 6,
+          "uncovered_requirements": 1,
+          "total_current_requirements": 7
+        },
+        "started_at": "2026-12-26T23:03:38.548023+05:30",
+        "completed_at": "2026-12-26T23:03:40.548023+05:30",
+        "step_count": 3
+      }
+    ],
+    "/audit-logs": [
+      {
+        "id": 27,
+        "action": "approval.approved",
+        "target_type": "approval",
+        "target_id": "1",
+        "status": "approved",
+        "detail": {
+          "title": "Revise high-risk KYC refresh frequency in KYC Policy",
+          "comments": null
+        },
+        "actor_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+        "actor_name": "Ananya Rao",
+        "created_at": "2026-12-27T23:44:51.181701+05:30"
+      },
+      {
+        "id": 26,
+        "action": "agent_run.completed",
+        "target_type": "agent_run",
+        "target_id": "1af54ea4-e48b-476b-963d-0bbc63f3c503",
+        "status": "completed",
+        "detail": {
+          "agent_name": "impact_analysis"
+        },
+        "actor_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+        "actor_name": "Ananya Rao",
+        "created_at": "2026-12-27T23:31:11.865642+05:30"
+      },
+      {
+        "id": 25,
+        "action": "agent_run.completed",
+        "target_type": "agent_run",
+        "target_id": "71b529ec-3a43-41fa-99b5-492b66f818da",
+        "status": "completed",
+        "detail": {
+          "agent_name": "gap_triage"
+        },
+        "actor_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+        "actor_name": "Ananya Rao",
+        "created_at": "2026-12-27T23:31:07.477527+05:30"
+      },
+      {
+        "id": 24,
+        "action": "agent_run.completed",
+        "target_type": "agent_run",
+        "target_id": "a7510303-a69b-4227-85fb-53d53e71430d",
+        "status": "completed",
+        "detail": {
+          "agent_name": "obligation_derivation"
+        },
+        "actor_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+        "actor_name": "Ananya Rao",
+        "created_at": "2026-12-27T23:31:00.771172+05:30"
+      },
+      {
+        "id": 23,
+        "action": "relationship.created",
+        "target_type": "requirement",
+        "target_id": "2c419466-dfee-4ead-8af9-4de82cbc396d",
+        "status": "completed",
+        "detail": {
+          "source": "4.2",
+          "target": "6.1",
+          "relationship_type": "amends"
+        },
+        "actor_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+        "actor_name": "Ananya Rao",
+        "created_at": "2026-12-27T23:30:49.030204+05:30"
+      },
+      {
+        "id": 22,
+        "action": "agent_run.completed",
+        "target_type": "agent_run",
+        "target_id": "76b0bc83-ba06-4393-8b91-567326d9a4b8",
+        "status": "completed",
+        "detail": {
+          "agent_name": "obligation_derivation"
+        },
+        "actor_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "actor_name": "Vikram Mehra",
+        "created_at": "2026-12-26T23:03:38.548023+05:30"
+      },
+      {
+        "id": 19,
+        "action": "approval.requested",
+        "target_type": "approval",
+        "target_id": "1",
+        "status": "pending",
+        "detail": {
+          "assignee": "Ananya Rao"
+        },
+        "actor_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "actor_name": "Vikram Mehra",
+        "created_at": "2026-12-25T23:03:38.548023+05:30"
+      },
+      {
+        "id": 20,
+        "action": "approval.approved",
+        "target_type": "approval",
+        "target_id": "2",
+        "status": "approved",
+        "detail": {
+          "comments": "Approved. Ensure the checklist references the incident reporting matrix and is tested in the next drill."
+        },
+        "actor_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+        "actor_name": "Ananya Rao",
+        "created_at": "2026-12-23T23:03:38.548023+05:30"
+      },
+      {
+        "id": 10,
+        "action": "evidence.created",
+        "target_type": "evidence",
+        "target_id": "10",
+        "status": "completed",
+        "detail": {
+          "title": "Outsourcing exit plan register"
+        },
+        "actor_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "actor_name": "Vikram Mehra",
+        "created_at": "2026-12-23T23:03:38.548023+05:30"
+      },
+      {
+        "id": 18,
+        "action": "gap.created",
+        "target_type": "gap",
+        "target_id": "5",
+        "status": "open",
+        "detail": {
+          "deadline": "2026-12-24T17:33:38.548023+00:00"
+        },
+        "actor_id": "7899d42a-b454-405e-b492-06c785834b5c",
+        "actor_name": "Sneha Iyer",
+        "created_at": "2026-12-22T23:03:38.548023+05:30"
+      },
+      {
+        "id": 17,
+        "action": "assessment.created",
+        "target_type": "assessment",
+        "target_id": "12",
+        "status": "completed",
+        "detail": {
+          "score": 55
+        },
+        "actor_id": "7899d42a-b454-405e-b492-06c785834b5c",
+        "actor_name": "Sneha Iyer",
+        "created_at": "2026-12-22T23:03:38.548023+05:30"
+      },
+      {
+        "id": 9,
+        "action": "evidence.created",
+        "target_type": "evidence",
+        "target_id": "9",
+        "status": "completed",
+        "detail": {
+          "title": "Vendor due diligence sample testing workbook"
+        },
+        "actor_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "actor_name": "Vikram Mehra",
+        "created_at": "2026-12-20T23:03:38.548023+05:30"
+      },
+      {
+        "id": 21,
+        "action": "approval.rejected",
+        "target_type": "approval",
+        "target_id": "3",
+        "status": "rejected",
+        "detail": {
+          "comments": "Rejected. The tracker remains the system of record until the new workflow is independently tested and audited."
+        },
+        "actor_id": "7899d42a-b454-405e-b492-06c785834b5c",
+        "actor_name": "Sneha Iyer",
+        "created_at": "2026-12-18T23:03:38.548023+05:30"
+      },
+      {
+        "id": 7,
+        "action": "evidence.created",
+        "target_type": "evidence",
+        "target_id": "7",
+        "status": "completed",
+        "detail": {
+          "title": "Cyber incident tabletop drill notes"
+        },
+        "actor_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "actor_name": "Vikram Mehra",
+        "created_at": "2026-12-18T23:03:38.548023+05:30"
+      },
+      {
+        "id": 8,
+        "action": "evidence.created",
+        "target_type": "evidence",
+        "target_id": "8",
+        "status": "completed",
+        "detail": {
+          "title": "SOC alert backlog review"
+        },
+        "actor_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "actor_name": "Vikram Mehra",
+        "created_at": "2026-12-16T23:03:38.548023+05:30"
+      },
+      {
+        "id": 6,
+        "action": "evidence.created",
+        "target_type": "evidence",
+        "target_id": "6",
+        "status": "completed",
+        "detail": {
+          "title": "Account opening CDD sample testing results"
+        },
+        "actor_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "actor_name": "Vikram Mehra",
+        "created_at": "2026-12-10T23:03:38.548023+05:30"
+      },
+      {
+        "id": 5,
+        "action": "evidence.created",
+        "target_type": "evidence",
+        "target_id": "5",
+        "status": "completed",
+        "detail": {
+          "title": "KYC refresh completion report – Q3 FY27"
+        },
+        "actor_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "actor_name": "Vikram Mehra",
+        "created_at": "2026-12-08T23:03:38.548023+05:30"
+      },
+      {
+        "id": 16,
+        "action": "assessment.created",
+        "target_type": "assessment",
+        "target_id": "7",
+        "status": "completed",
+        "detail": {
+          "score": 84
+        },
+        "actor_id": "7899d42a-b454-405e-b492-06c785834b5c",
+        "actor_name": "Sneha Iyer",
+        "created_at": "2026-12-07T23:03:38.548023+05:30"
+      },
+      {
+        "id": 15,
+        "action": "mapping.created",
+        "target_type": "obligation",
+        "target_id": "7",
+        "status": "completed",
+        "detail": {
+          "control": "Periodic KYC Review"
+        },
+        "actor_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+        "actor_name": "Ananya Rao",
+        "created_at": "2026-12-03T23:03:38.548023+05:30"
+      },
+      {
+        "id": 14,
+        "action": "obligation.created",
+        "target_type": "obligation",
+        "target_id": "7",
+        "status": "completed",
+        "detail": {
+          "name": "Perform annual KYC updation for high-risk customers"
+        },
+        "actor_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+        "actor_name": "Ananya Rao",
+        "created_at": "2026-12-02T23:03:38.548023+05:30"
+      },
+      {
+        "id": 13,
+        "action": "circular.ingested",
+        "target_type": "circular",
+        "target_id": "49a4baf4-54f7-46d1-a1b8-044302cfbdc2",
+        "status": "completed",
+        "detail": {
+          "reference_number": "RBI/DEMO/2026-27/03"
+        },
+        "actor_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "actor_name": "Vikram Mehra",
+        "created_at": "2026-11-29T23:03:38.548023+05:30"
+      },
+      {
+        "id": 12,
+        "action": "circular.ingested",
+        "target_type": "circular",
+        "target_id": "e811010f-2449-4dcf-b3e0-7852d251bf76",
+        "status": "completed",
+        "detail": {
+          "reference_number": "RBI/DEMO/2026-27/02"
+        },
+        "actor_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "actor_name": "Vikram Mehra",
+        "created_at": "2026-11-28T23:03:38.548023+05:30"
+      },
+      {
+        "id": 11,
+        "action": "circular.ingested",
+        "target_type": "circular",
+        "target_id": "57e3314c-595d-4ce3-bdf8-e11171da44b3",
+        "status": "completed",
+        "detail": {
+          "reference_number": "RBI/DEMO/2026-27/01"
+        },
+        "actor_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "actor_name": "Vikram Mehra",
+        "created_at": "2026-11-27T23:03:38.548023+05:30"
+      }
+    ],
+    "/approvals/3/history": [
+      {
+        "history_id": 4,
+        "previous_status": "draft",
+        "new_status": "pending",
+        "comments": "Submitted for review.",
+        "changed_at": "2026-12-16T23:03:38.548023+05:30",
+        "actor_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "actor_name": "Vikram Mehra"
+      },
+      {
+        "history_id": 5,
+        "previous_status": "pending",
+        "new_status": "rejected",
+        "comments": "Rejected. The tracker remains the system of record until the new workflow is independently tested and audited.",
+        "changed_at": "2026-12-18T23:03:38.548023+05:30",
+        "actor_id": "7899d42a-b454-405e-b492-06c785834b5c",
+        "actor_name": "Sneha Iyer"
+      }
+    ],
+    "/approvals/2/history": [
+      {
+        "history_id": 2,
+        "previous_status": "draft",
+        "new_status": "pending",
+        "comments": "Submitted for approval.",
+        "changed_at": "2026-12-20T23:03:38.548023+05:30",
+        "actor_id": "7899d42a-b454-405e-b492-06c785834b5c",
+        "actor_name": "Sneha Iyer"
+      },
+      {
+        "history_id": 3,
+        "previous_status": "pending",
+        "new_status": "approved",
+        "comments": "Approved. Ensure the checklist references the incident reporting matrix and is tested in the next drill.",
+        "changed_at": "2026-12-23T23:03:38.548023+05:30",
+        "actor_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+        "actor_name": "Ananya Rao"
+      }
+    ],
+    "/approvals/1/history": [
+      {
+        "history_id": 1,
+        "previous_status": "draft",
+        "new_status": "pending",
+        "comments": "Submitted for Compliance Officer review.",
+        "changed_at": "2026-12-25T23:03:38.548023+05:30",
+        "actor_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+        "actor_name": "Vikram Mehra"
+      },
+      {
+        "history_id": 6,
+        "previous_status": "pending",
+        "new_status": "approved",
+        "comments": null,
+        "changed_at": "2026-12-27T23:44:51.188971+05:30",
+        "actor_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+        "actor_name": "Ananya Rao"
+      }
+    ],
+    "/agents/runs/1af54ea4-e48b-476b-963d-0bbc63f3c503": {
+      "run_id": "1af54ea4-e48b-476b-963d-0bbc63f3c503",
+      "agent_name": "impact_analysis",
+      "status": "completed",
+      "user_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+      "user_name": "Ananya Rao",
+      "input_payload": {
+        "document_id": "ff33bf31-6e92-4ce7-a2a2-51b12f2ce23e"
+      },
+      "output_payload": {
+        "agent": "impact_analysis",
+        "scope": {
+          "circular_id": null,
+          "document_id": "ff33bf31-6e92-4ce7-a2a2-51b12f2ce23e",
+          "document_title": "Cyber Security Framework – Demo Extract"
+        },
+        "affected_obligations": [
+          {
+            "covered": true,
+            "risk_level": "high",
+            "control_count": 1,
+            "obligation_id": 10,
+            "obligation_name": "Monitor payment infrastructure 24x7 through the Security Operations Centre",
+            "requirement_reference": "II.5"
+          },
+          {
+            "covered": true,
+            "risk_level": "high",
+            "control_count": 1,
+            "obligation_id": 9,
+            "obligation_name": "Report cyber security incidents to RBI within six hours",
+            "requirement_reference": "III.4"
+          }
+        ],
+        "requirements_in_scope": 3,
+        "unmapped_obligation_count": 0,
+        "requirements_without_obligation": [
+          {
+            "document_title": "Cyber Security Framework – Demo Extract",
+            "reference_code": "IV.2",
+            "requirement_id": "f4bbbb73-c8a0-42d9-8f86-06d5960e9989"
+          }
+        ]
+      },
+      "started_at": "2026-12-27T23:31:11.868990+05:30",
+      "completed_at": "2026-12-27T23:31:11.880995+05:30",
+      "step_count": 3,
+      "steps": [
+        {
+          "step_id": 9,
+          "step_name": "resolve_scope",
+          "status": "completed",
+          "output_data": {
+            "scope": {
+              "circular_id": null,
+              "document_id": "ff33bf31-6e92-4ce7-a2a2-51b12f2ce23e",
+              "document_title": "Cyber Security Framework – Demo Extract"
+            },
+            "requirements_in_scope": 3
+          },
+          "error_message": null,
+          "started_at": "2026-12-27T23:31:11.880995+05:30",
+          "completed_at": "2026-12-27T23:31:11.880995+05:30"
+        },
+        {
+          "step_id": 10,
+          "step_name": "trace_obligations",
+          "status": "completed",
+          "output_data": {
+            "affected_obligations": 2
+          },
+          "error_message": null,
+          "started_at": "2026-12-27T23:31:11.880995+05:30",
+          "completed_at": "2026-12-27T23:31:11.880995+05:30"
+        },
+        {
+          "step_id": 11,
+          "step_name": "check_control_coverage",
+          "status": "completed",
+          "output_data": {
+            "unmapped_obligations": 0,
+            "requirements_without_obligation": 1
+          },
+          "error_message": null,
+          "started_at": "2026-12-27T23:31:11.880995+05:30",
+          "completed_at": "2026-12-27T23:31:11.880995+05:30"
+        }
+      ]
+    },
+    "/agents/runs/71b529ec-3a43-41fa-99b5-492b66f818da": {
+      "run_id": "71b529ec-3a43-41fa-99b5-492b66f818da",
+      "agent_name": "gap_triage",
+      "status": "completed",
+      "user_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+      "user_name": "Ananya Rao",
+      "input_payload": {},
+      "output_payload": {
+        "agent": "gap_triage",
+        "items": [
+          {
+            "name": "Outsourcing exit strategies incomplete",
+            "gap_id": 5,
+            "priority": "critical",
+            "risk_level": "medium",
+            "obligation_name": "Maintain exit strategy for material outsourcing arrangements",
+            "days_to_deadline": -4,
+            "remediation_deadline": "2026-12-24T23:03:38.548023+05:30"
+          },
+          {
+            "name": "Cyber incident reporting timeline gaps",
+            "gap_id": 6,
+            "priority": "high",
+            "risk_level": "high",
+            "obligation_name": "Report cyber security incidents to RBI within six hours",
+            "days_to_deadline": 9,
+            "remediation_deadline": "2027-01-06T23:03:38.548023+05:30"
+          },
+          {
+            "name": "Legacy vendor due diligence reassessment pending",
+            "gap_id": 7,
+            "priority": "medium",
+            "risk_level": "medium",
+            "obligation_name": "Conduct due diligence of outsourcing service providers",
+            "days_to_deadline": 20,
+            "remediation_deadline": "2027-01-17T23:03:38.548023+05:30"
+          }
+        ],
+        "overdue": 1,
+        "due_soon": 1,
+        "open_gaps": 3
+      },
+      "started_at": "2026-12-27T23:31:07.480677+05:30",
+      "completed_at": "2026-12-27T23:31:07.488279+05:30",
+      "step_count": 2,
+      "steps": [
+        {
+          "step_id": 7,
+          "step_name": "load_open_gaps",
+          "status": "completed",
+          "output_data": {
+            "open_gaps": 3
+          },
+          "error_message": null,
+          "started_at": "2026-12-27T23:31:07.488279+05:30",
+          "completed_at": "2026-12-27T23:31:07.488279+05:30"
+        },
+        {
+          "step_id": 8,
+          "step_name": "prioritise_by_deadline",
+          "status": "completed",
+          "output_data": {
+            "overdue": 1,
+            "critical_or_high": 2,
+            "due_within_14_days": 1
+          },
+          "error_message": null,
+          "started_at": "2026-12-27T23:31:07.488279+05:30",
+          "completed_at": "2026-12-27T23:31:07.488279+05:30"
+        }
+      ]
+    },
+    "/agents/runs/a7510303-a69b-4227-85fb-53d53e71430d": {
+      "run_id": "a7510303-a69b-4227-85fb-53d53e71430d",
+      "agent_name": "obligation_derivation",
+      "status": "completed",
+      "user_id": "8ecaca1f-7f7c-414c-84d6-1e6641433d58",
+      "user_name": "Ananya Rao",
+      "input_payload": {},
+      "output_payload": {
+        "agent": "obligation_derivation",
+        "suggestions": [
+          {
+            "risk_level": "high",
+            "clause_excerpt": "Regulated entities shall maintain a board-approved cyber crisis management plan that is tested at least annually through tabletop exercises.",
+            "document_title": "Cyber Security Framework – Demo Extract",
+            "reference_code": "IV.2",
+            "requirement_id": "f4bbbb73-c8a0-42d9-8f86-06d5960e9989",
+            "suggested_name": "Comply with Chapter IV.2 – Cyber crisis management plan – Cyber Security Framework – Demo Extract",
+            "section_reference": "Chapter IV.2 – Cyber crisis management plan",
+            "circular_reference": "RBI/DEMO/2026-27/02"
+          }
+        ],
+        "covered_requirements": 6,
+        "uncovered_requirements": 1,
+        "total_current_requirements": 7
+      },
+      "started_at": "2026-12-27T23:31:00.773094+05:30",
+      "completed_at": "2026-12-27T23:31:00.780860+05:30",
+      "step_count": 3,
+      "steps": [
+        {
+          "step_id": 4,
+          "step_name": "load_requirements",
+          "status": "completed",
+          "output_data": {
+            "current_requirements": 7
+          },
+          "error_message": null,
+          "started_at": "2026-12-27T23:31:00.780860+05:30",
+          "completed_at": "2026-12-27T23:31:00.780860+05:30"
+        },
+        {
+          "step_id": 5,
+          "step_name": "match_existing_obligations",
+          "status": "completed",
+          "output_data": {
+            "covered": 6,
+            "uncovered": 1
+          },
+          "error_message": null,
+          "started_at": "2026-12-27T23:31:00.780860+05:30",
+          "completed_at": "2026-12-27T23:31:00.780860+05:30"
+        },
+        {
+          "step_id": 6,
+          "step_name": "draft_obligations",
+          "status": "completed",
+          "output_data": {
+            "suggestions": 1
+          },
+          "error_message": null,
+          "started_at": "2026-12-27T23:31:00.780860+05:30",
+          "completed_at": "2026-12-27T23:31:00.780860+05:30"
+        }
+      ]
+    },
+    "/agents/runs/76b0bc83-ba06-4393-8b91-567326d9a4b8": {
+      "run_id": "76b0bc83-ba06-4393-8b91-567326d9a4b8",
+      "agent_name": "obligation_derivation",
+      "status": "completed",
+      "user_id": "08136fd0-f6cd-4f88-9cfd-18013fa71ac3",
+      "user_name": "Vikram Mehra",
+      "input_payload": {
+        "scope": "all current requirements"
+      },
+      "output_payload": {
+        "agent": "obligation_derivation",
+        "suggestions": [
+          {
+            "risk_level": "high",
+            "clause_excerpt": "Regulated entities shall maintain a board-approved cyber crisis management plan that is tested at least annually through tabletop exercises.",
+            "document_title": "Cyber Security Framework – Demo Extract",
+            "reference_code": "IV.2",
+            "requirement_id": "f4bbbb73-c8a0-42d9-8f86-06d5960e9989",
+            "suggested_name": "Comply with Chapter IV.2 – Cyber crisis management plan – Cyber Security Framework – Demo Extract",
+            "section_reference": "Chapter IV.2 – Cyber crisis management plan",
+            "circular_reference": "RBI/DEMO/2026-27/02"
+          }
+        ],
+        "covered_requirements": 6,
+        "uncovered_requirements": 1,
+        "total_current_requirements": 7
+      },
+      "started_at": "2026-12-26T23:03:38.548023+05:30",
+      "completed_at": "2026-12-26T23:03:40.548023+05:30",
+      "step_count": 3,
+      "steps": [
+        {
+          "step_id": 1,
+          "step_name": "load_requirements",
+          "status": "completed",
+          "output_data": {
+            "current_requirements": 7
+          },
+          "error_message": null,
+          "started_at": "2026-12-26T23:03:38.548023+05:30",
+          "completed_at": "2026-12-26T23:03:39.548023+05:30"
+        },
+        {
+          "step_id": 2,
+          "step_name": "match_existing_obligations",
+          "status": "completed",
+          "output_data": {
+            "covered": 6,
+            "uncovered": 1
+          },
+          "error_message": null,
+          "started_at": "2026-12-26T23:03:39.548023+05:30",
+          "completed_at": "2026-12-26T23:03:40.548023+05:30"
+        },
+        {
+          "step_id": 3,
+          "step_name": "draft_obligations",
+          "status": "completed",
+          "output_data": {
+            "suggestions": 1
+          },
+          "error_message": null,
+          "started_at": "2026-12-26T23:03:40.548023+05:30",
+          "completed_at": "2026-12-26T23:03:41.548023+05:30"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,246 @@
+═══════════════════════════════════════════════════════════════════════
+                      EMAIL TO SEND TO JUDGE
+═══════════════════════════════════════════════════════════════════════
+
+FROM: [Your Email]
+TO: Cherukupalle, Santhosh <santhosh.cherukupalle@gm.com>
+CC: [Team members]
+SUBJECT: RegulaFlow Agent - Running App Details & Tokens
+
+───────────────────────────────────────────────────────────────────────
+
+Hi Santhosh,
+
+Good going! Hope you had a happy and merry Christmas!
+
+Here are the running app details for RegulaFlow:
+
+═══════════════════════════════════════════════════════════════════════
+                        DEPLOYMENT DETAILS
+═══════════════════════════════════════════════════════════════════════
+
+**Team Name:** [INSERT YOUR TEAM NAME]
+
+**Application:** RegulaFlow - Multi-tenant Regulatory Compliance Platform
+
+**Deployed URL:** https://[YOUR-BACKEND-URL-HERE]
+
+═══════════════════════════════════════════════════════════════════════
+              ANSWERS TO YOUR QUESTIONS
+═══════════════════════════════════════════════════════════════════════
+
+**1. Is your agentic solution deployed on any cloud service (free tier only)?**
+
+✅ YES - Deployed on [Railway.app / Render.com] (Free Tier)
+
+**URLs:**
+• Backend API: https://[YOUR-URL]
+• API Documentation: https://[YOUR-URL]/docs
+• Health Check: https://[YOUR-URL]/api/v1/health
+
+**Technology Stack:**
+• Backend: Python 3.11 + FastAPI
+• Database: PostgreSQL (free tier)
+• Deployment Platform: [Railway / Render] (Free Tier)
+• Runtime: Uvicorn ASGI server
+
+
+**2. Is A2A implemented in your solution?**
+
+✅ YES - Full A2A (Agent-to-Agent) v1.0 protocol implementation
+
+**A2A Implementation Details:**
+• Protocol Version: 1.0
+• Protocol Binding: JSON-RPC 2.0
+• Endpoint: https://[YOUR-URL]/a2a/v1
+• Supported Methods: SendMessage, GetTask, ListTasks, CancelTask
+• Header Required: A2A-Version: 1.0
+
+**Test Command:**
+```bash
+curl -X POST https://[YOUR-URL]/a2a/v1 \
+  -H "Content-Type: application/json" \
+  -H "A2A-Version: 1.0" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": "demo-1",
+    "method": "SendMessage",
+    "params": {
+      "message": {
+        "messageId": "judge-test-1",
+        "role": "ROLE_USER",
+        "parts": [{"text": "Triage open compliance gaps by risk"}]
+      }
+    }
+  }'
+```
+
+
+**3. Can you publish your agent card (.well-known/agent-card.json) and make it discoverable?**
+
+✅ YES - Agent Card is published and fully discoverable
+
+**Agent Card URL:** https://[YOUR-URL]/.well-known/agent-card.json
+
+**Features:**
+• Standard A2A v1.0 Agent Card format
+• ETag support for efficient caching (max-age=300)
+• CORS enabled for cross-origin discovery
+• Contains complete agent metadata, capabilities, and skill definitions
+• Also available at legacy path: /.well-known/agent.json
+
+**View in Browser:**
+https://[YOUR-URL]/.well-known/agent-card.json
+
+**Test with curl:**
+```bash
+curl https://[YOUR-URL]/.well-known/agent-card.json
+```
+
+
+**4. Can we publish all possible capabilities of your application through a single agent?**
+
+✅ YES - All capabilities accessible through "RegulaFlow Compliance Agent"
+
+**Single Agent with 3 Compliance Skills:**
+
+🔹 **Skill 1: obligation_derivation**
+   • Purpose: Derives compliance obligations from regulatory documents
+   • Input: Regulatory circular or document ID
+   • Output: Structured compliance obligations with requirements mapping
+   • Use Case: "Derive obligations from RBI circular RBI/2024-25/01"
+
+🔹 **Skill 2: gap_triage**
+   • Purpose: Triages open compliance gaps by deadline and risk level
+   • Input: Optional filters (organization context provided via headers)
+   • Output: Prioritized gap list with risk assessment and deadlines
+   • Use Case: "Triage open compliance gaps by urgency"
+
+🔹 **Skill 3: impact_analysis**
+   • Purpose: Analyzes impact of regulatory changes on existing controls
+   • Input: Document or circular ID
+   • Output: Impact assessment with affected obligations and controls
+   • Use Case: "Analyze impact of new regulatory change"
+
+**Natural Language Support:**
+All skills support natural language invocation through SendMessage.
+Example: "Triage compliance gaps" → automatically routes to gap_triage skill
+
+
+═══════════════════════════════════════════════════════════════════════
+                    QUICK ACCESS LINKS
+═══════════════════════════════════════════════════════════════════════
+
+🌐 Agent Card:        https://[YOUR-URL]/.well-known/agent-card.json
+🔗 A2A Endpoint:      https://[YOUR-URL]/a2a/v1
+📚 API Docs:          https://[YOUR-URL]/docs
+❤️  Health Check:     https://[YOUR-URL]/api/v1/health
+📊 Dashboard View:    https://[YOUR-URL]/api/v1/dashboard
+
+
+═══════════════════════════════════════════════════════════════════════
+              A2A PROTOCOL COMPLIANCE DETAILS
+═══════════════════════════════════════════════════════════════════════
+
+**Protocol Specification:** A2A v1.0 (https://a2a-protocol.org/)
+**Binding:** JSON-RPC 2.0
+**Version Negotiation:** Via A2A-Version header (required)
+**Idempotency:** messageId-based (same messageId returns cached task)
+
+**Supported Capabilities:**
+✅ SendMessage - Synchronous skill invocation
+✅ GetTask - Retrieve specific task by ID
+✅ ListTasks - List and filter tasks with pagination
+✅ CancelTask - Cancel in-progress or pending tasks
+❌ Streaming - Not implemented (declared false in Agent Card)
+❌ Push Notifications - Not implemented (declared false)
+❌ Extended Agent Card - Not implemented (declared false)
+
+**Error Handling:**
+All A2A errors follow JSON-RPC 2.0 standard error codes plus A2A-specific codes:
+• -32001: TaskNotFound
+• -32002: TaskNotCancelable
+• -32003: PushNotificationNotSupported
+• -32004: UnsupportedOperation
+• -32005: ContentTypeNotSupported
+• -32009: VersionNotSupported
+
+
+═══════════════════════════════════════════════════════════════════════
+                    TESTING INSTRUCTIONS
+═══════════════════════════════════════════════════════════════════════
+
+**Quick Health Check:**
+```bash
+curl https://[YOUR-URL]/api/v1/health
+```
+
+**View Agent Card:**
+```bash
+curl https://[YOUR-URL]/.well-known/agent-card.json | python -m json.tool
+```
+
+**Send A2A Message (gap triage):**
+```bash
+curl -X POST https://[YOUR-URL]/a2a/v1 \
+  -H "Content-Type: application/json" \
+  -H "A2A-Version: 1.0" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": "test-1",
+    "method": "SendMessage",
+    "params": {
+      "message": {
+        "messageId": "msg-gap-triage-1",
+        "role": "ROLE_USER",
+        "parts": [{"text": "Triage open compliance gaps"}]
+      }
+    }
+  }'
+```
+
+**List Tasks:**
+```bash
+curl -X POST https://[YOUR-URL]/a2a/v1 \
+  -H "Content-Type: application/json" \
+  -H "A2A-Version: 1.0" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": "test-2",
+    "method": "ListTasks",
+    "params": {}
+  }'
+```
+
+
+═══════════════════════════════════════════════════════════════════════
+                    ADDITIONAL NOTES
+═══════════════════════════════════════════════════════════════════════
+
+**Demo Workspace:**
+The deployed instance includes a seeded demo workspace (Aurora Bank) with:
+• Sample regulatory documents (Demo extracts, not real RBI circulars)
+• Pre-configured obligations, controls, and assessments
+• Three demo users for testing (accessible via X-Actor-Id header in dev mode)
+
+**Security Note:**
+This is a development/demo deployment. Production authentication (OAuth/OIDC) 
+and row-level security are not yet implemented as per Phase 1 scope.
+
+**Source Code:**
+Available on GitHub: [INSERT YOUR GITHUB REPO URL IF PUBLIC]
+
+
+═══════════════════════════════════════════════════════════════════════
+
+Please let me know if you need any additional information, access, or would 
+like to schedule a demo call.
+
+Looking forward to your feedback!
+
+Best regards,
+[Your Name]
+[Your Team Name]
+[Your Contact Information]
+
+═══════════════════════════════════════════════════════════════════════

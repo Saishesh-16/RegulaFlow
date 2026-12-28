@@ -1,0 +1,19 @@
+{
+  "buildCommand": "cd frontend/regulaflow-ui && npm install && npm run build",
+  "outputDirectory": "frontend/regulaflow-ui/dist",
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://your-backend-url.onrender.com/api/:path*"
+    },
+    {
+      "source": "/.well-known/:path*",
+      "destination": "https://your-backend-url.onrender.com/.well-known/:path*"
+    },
+    {
+      "source": "/a2a/:path*",
+      "destination": "https://your-backend-url.onrender.com/a2a/:path*"
+    }
+  ]
+}

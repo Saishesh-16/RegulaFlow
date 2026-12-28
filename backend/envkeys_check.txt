@@ -1,0 +1,7 @@
+backend_env_has_app_env=True
+backend_env_has_secret_key=True
+backend_env_url_psycopg_scheme=True
+docker_env_has_user=True
+docker_env_has_nonempty_password=True
+docker_env_has_db=True
+docker_env_has_port=True
